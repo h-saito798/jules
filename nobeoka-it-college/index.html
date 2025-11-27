@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>詳細なコスト・売上入力フォーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>詳細なコスト・売上入力</h1>
+
+    <form id="entry-form">
+        <!-- Fixed Costs Section -->
+        <fieldset>
+            <legend>固定費</legend>
+            <div id="fixed-costs-items" class="items-container">
+                <!-- Dynamic key-value pairs will be inserted here by JavaScript -->
+            </div>
+            <button type="button" class="add-item-btn" data-target="fixed-costs-items" data-name="fixedCost">＋ 固定費の項目を追加</button>
+        </fieldset>
+
+        <!-- Variable Costs Section -->
+        <fieldset>
+            <legend>変動費</legend>
+            <div id="variable-costs-items" class="items-container">
+                <!-- Dynamic key-value pairs will be inserted here by JavaScript -->
+            </div>
+            <button type="button" class="add-item-btn" data-target="variable-costs-items" data-name="variableCost">＋ 変動費の項目を追加</button>
+        </fieldset>
+
+        <!-- Sales Section -->
+        <fieldset>
+            <legend>売上</legend>
+            <div id="sales-items" class="items-container">
+                <!-- Dynamic key-value pairs will be inserted here by JavaScript -->
+            </div>
+            <button type="button" class="add-item-btn" data-target="sales-items" data-name="sales">＋ 売上の項目を追加</button>
+        </fieldset>
+
+        <button type="submit" id="save-all-btn">全てのデータを保存</button>
+    </form>
+
+    <h2>保存されたデータ</h2>
+    <div id="data-list-container">
+        <!-- Saved entries will be displayed here as cards -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
