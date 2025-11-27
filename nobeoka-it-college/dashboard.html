@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダッシュボード - 損益分析グラフ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2>データ一覧</h2>
+            <nav id="entries-nav"></nav>
+            <a href="index.html" class="nav-link">入力ページに戻る</a>
+        </aside>
+        <main class="main-content">
+            <h1 id="chart-title"></h1>
+            <div class="chart-container">
+                <canvas id="breakeven-chart"></canvas>
+            </div>
+            <div id="chart-analysis" class="dashboard-section">
+                <!-- Analysis will be displayed here -->
+            </div>
+            <div id="simulation-controls" class="dashboard-section">
+                <h2>シミュレーション＆設定</h2>
+                <div class="control-group">
+                    <label for="sim-max-sales">グラフ横軸の最大値 (売上高):</label>
+                    <input type="number" id="sim-max-sales" value="1000000" step="10000">
+                </div>
+                <div class="control-group">
+                    <label for="sim-fixed-costs">総固定費:</label>
+                    <input type="number" id="sim-fixed-costs" step="1000">
+                </div>
+                <div class="control-group">
+                    <label for="sim-variable-costs-ratio">変動費率 (%):</label>
+                    <input type="number" id="sim-variable-costs-ratio" step="0.1" max="100" min="0">
+                </div>
+                <p class="note">※ データを選択すると、その合計値が自動でセットされます。値を変更するとグラフがリアルタイムで更新されます。</p>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
