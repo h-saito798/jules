@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダッシュボード - 損益分析グラフ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2>データ一覧</h2>
+            <nav id="entries-nav"></nav>
+            <a href="index.html" class="nav-link">入力ページに戻る</a>
+        </aside>
+        <main class="main-content">
+            <h1 id="chart-title"></h1>
+            <div class="chart-container">
+                <canvas id="breakeven-chart"></canvas>
+            </div>
+            <div id="chart-analysis" class="dashboard-section">
+                <!-- Analysis for the selected chart will be displayed here -->
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

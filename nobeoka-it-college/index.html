@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>詳細なコスト・売上入力フォーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>詳細なコスト・売上入力</h1>
+    <a href="dashboard.html" class="nav-link">ダッシュボードへ移動</a>
+
+    <form id="entry-form">
+        <!-- Title Input -->
+        <div class="form-group">
+            <label for="entry-title">タイトル:</label>
+            <input type="text" id="entry-title" placeholder="例: 2025年11月度" required>
+        </div>
+
+        <div class="form-group">
+            <label for="units-sold">販売台数:</label>
+            <input type="number" id="units-sold" placeholder="例: 100" required>
+        </div>
+
+        <!-- Hidden input to store the ID of the entry being edited -->
+        <input type="hidden" id="edit-entry-id">
+
+        <!-- Fixed Costs Section -->
+        <fieldset>
+            <legend>固定費</legend>
+            <div id="fixed-costs-items" class="items-container"></div>
+            <button type="button" class="add-item-btn" data-target="fixed-costs-items">＋ 固定費の項目を追加</button>
+        </fieldset>
+
+        <!-- Variable Costs Section -->
+        <fieldset>
+            <legend>変動費</legend>
+            <div id="variable-costs-items" class="items-container"></div>
+            <button type="button" class="add-item-btn" data-target="variable-costs-items">＋ 変動費の項目を追加</button>
+        </fieldset>
+
+        <!-- Sales Section -->
+        <fieldset>
+            <legend>売上</legend>
+            <div id="sales-items" class="items-container"></div>
+            <button type="button" class="add-item-btn" data-target="sales-items">＋ 売上の項目を追加</button>
+        </fieldset>
+
+        <button type="submit" id="save-all-btn">データを保存</button>
+    </form>
+
+    <h2>保存されたデータ</h2>
+    <ul id="entries-list">
+        <!-- Entry titles will be listed here -->
+    </ul>
+
+    <!-- Details Modal (hidden by default) -->
+    <div id="details-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="close-modal-btn">&times;</button>
+            <h2 id="details-title"></h2>
+            <div id="details-body"></div>
+            <button id="analyze-btn">このデータで損益分析する</button>
+        </div>
+    </div>
+
+    <!-- Analysis Modal (hidden by default) -->
+    <div id="analysis-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="close-modal-btn">&times;</button>
+            <h2>損益分析結果</h2>
+            <div id="analysis-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
