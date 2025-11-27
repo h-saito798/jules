@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダッシュボード - 損益分析</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>ダッシュボード</h1>
+        <a href="index.html" class="nav-link">入力ページに戻る</a>
+
+        <div class="dashboard-section">
+            <h2>データ比較グラフ</h2>
+            <div class="chart-container">
+                <canvas id="entries-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h2>全体の損益分析</h2>
+            <div id="overall-analysis-container">
+                <!-- Analysis results will be rendered here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
